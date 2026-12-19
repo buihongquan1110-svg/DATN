@@ -79,3 +79,16 @@
 
 Khi cảm biến phát hiện lửa, ESP32 kích hoạt còi cảnh báo và cập nhật trạng thái WARNING trên giao diện Web.
 
+## 6. Kết quả thu được.
+### Mô hình đã hoàn thành các chức năng cơ bản:
+
+- Điều khiển cơ cấu di chuyển đến 6 vị trí đỗ.
+
+- Nhận diện biển số xe bằng YOLOv8 và EasyOCR.
+
+- Quản lý trạng thái vị trí đỗ trên Web.
+
+- Hỗ trợ điều khiển tự động và thủ công.
+
+- Cảnh báo khi cảm biến phát hiện lửa.
+
