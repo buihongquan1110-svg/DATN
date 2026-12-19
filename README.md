@@ -23,8 +23,7 @@
 
 - Phát hiện lửa và cảnh báo trên Web, đồng thời kích hoạt còi.
 ## 3. Phần cứng sử dụng.
-## 3. Danh sách linh kiện phần cứng
-
+### Danh sách linh kiện
 | STT | Tên linh kiện | Số lượng | Chức năng |
 |:---:|---|:---:|---|
 | 1 | ESP32 DOIT DEVKIT V1 | 1 | Bộ điều khiển trung tâm, xử lý tín hiệu từ cảm biến, điều khiển động cơ và kết nối Wi-Fi với giao diện Web. |
@@ -35,11 +34,48 @@
 | 6 | Driver A4988 | 2 | Điều khiển hoạt động của động cơ bước thông qua tín hiệu STEP và DIR từ ESP32. |
 | 7 | Động cơ Servo | 1 | Điều khiển cơ cấu đẩy xe vào vị trí đỗ và thu cơ cấu về vị trí ban đầu. |
 | 8 | Cảm biến giới hạn hành trình | Theo mô hình | Xác định vị trí giới hạn, hỗ trợ xác định điểm gốc cho cơ cấu di chuyển. |
-| 9 | Cảm biến hồng ngoại LM393 | Theo mô hình | Phát hiện sự có mặt của phương tiện tại khu vực lắp đặt cảm biến. |
-| 10 | Cảm biến phát hiện lửa | 1 | Phát hiện tín hiệu lửa tại khu vực bãi đỗ xe và gửi tín hiệu cảnh báo về ESP32. |
-| 11 | Còi Buzzer | 1 | Phát âm thanh cảnh báo khi cảm biến phát hiện lửa. |
-| 12 | Màn hình LCD 16x2 I2C | 1 | Hiển thị các thông tin trạng thái của hệ thống. |
-| 13 | Bộ nguồn | Theo thiết kế | Cung cấp điện áp và dòng điện cho mạch điều khiển, động cơ và các linh kiện. |
-| 14 | Dây đai truyền động | Theo mô hình | Truyền chuyển động từ động cơ đến cơ cấu di chuyển. |
-| 15 | Khung mô hình bãi đỗ xe | 1 | Tạo kết cấu cơ khí gồm 3 tầng và 6 vị trí đỗ xe. |
-| 16 | Dây dẫn và phụ kiện kết nối | Theo nhu cầu | Kết nối các linh kiện, cảm biến, module điều khiển và nguồn điện. |
+| 9| Cảm biến phát hiện lửa | 1 | Phát hiện tín hiệu lửa tại khu vực bãi đỗ xe và gửi tín hiệu cảnh báo về ESP32. |
+| 10 | Còi Buzzer | 1 | Phát âm thanh cảnh báo khi cảm biến phát hiện lửa. |
+| 11 | Màn hình LCD 16x2 I2C | 1 | Hiển thị các thông tin trạng thái của hệ thống. |
+| 12 | Bộ nguồn | Theo thiết kế | Cung cấp điện áp và dòng điện cho mạch điều khiển, động cơ và các linh kiện. |
+| 13 | Dây đai truyền động | Theo mô hình | Truyền chuyển động từ động cơ đến cơ cấu di chuyển. |
+| 14 | Khung mô hình bãi đỗ xe | 1 | Tạo kết cấu cơ khí gồm 3 tầng và 6 vị trí đỗ xe. |
+| 15 | Dây dẫn và phụ kiện kết nối | Theo nhu cầu | Kết nối các linh kiện, cảm biến, module điều khiển và nguồn điện. |
+## 4. Phần mềm sử dụng.
+- Arduino IDE: Lập trình ESP32.
+
+- Python: Xây dựng chương trình xử lý hình ảnh và nhận diện biển số.
+
+- YOLOv8: Phát hiện và xác định vùng biển số xe.
+
+- EasyOCR: Nhận diện ký tự trên biển số.
+
+- Web: Quản lý phương tiện, trạng thái vị trí đỗ và điều khiển cơ cấu.
+
+- Altium Designer: Thiết kế sơ đồ nguyên lý và mạch PCB.
+
+## 5. Nguyên lý hoạt động.
+### Chế độ tự động
+
+- Người dùng lựa chọn chức năng gửi xe trên giao diện Web.
+
+- Quét thẻ RFID để kích hoạt quy trình.
+
+- Camera thu thập hình ảnh và chương trình nhận diện biển số.
+
+- Hệ thống kiểm tra vị trí đỗ còn trống.
+
+- ESP32 điều khiển động cơ bước di chuyển cơ cấu đến vị trí tương ứng.
+
+- Servo thực hiện thao tác đưa xe vào vị trí đỗ.
+
+- Trạng thái vị trí và thông tin phương tiện được cập nhật trên Web.
+
+### Chế độ thủ công
+
+- Người dùng lựa chọn vị trí đỗ còn trống trên Web và điều khiển cơ cấu thông qua các nút điều khiển. Hệ thống cho phép điều khiển các trục X, Z và servo.
+
+### Chức năng cảnh báo lửa
+
+Khi cảm biến phát hiện lửa, ESP32 kích hoạt còi cảnh báo và cập nhật trạng thái WARNING trên giao diện Web.
+
