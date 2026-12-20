@@ -92,3 +92,5 @@ Khi cảm biến phát hiện lửa, ESP32 kích hoạt còi cảnh báo và c�
 
 - Cảnh báo khi cảm biến phát hiện lửa.
 
+- Link video demo: https://drive.google.com/drive/u/0/folders/1FQRUS_vC01P1PHcpoDcpakj8JtvUnOkK
+
